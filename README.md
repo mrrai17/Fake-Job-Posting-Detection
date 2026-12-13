@@ -1,64 +1,87 @@
-
 # Fake Job Posting Detection
 
-A Machine Learning project that identifies potentially fraudulent job postings using Natural Language Processing (NLP), TF-IDF Vectorization, and Logistic Regression.
+A machine learning-based web application that identifies potentially fraudulent job postings using **Natural Language Processing (NLP), TF-IDF Vectorization, and Logistic Regression**.
 
-The project also includes a rule-based contextual warning system to identify suspicious job-related requests.
+The project also incorporates a rule-based contextual warning system to highlight suspicious job-related requests and help users make more informed decisions.
+
+---
 
 ## Project Overview
 
-Fake job postings can expose job seekers to financial fraud and identity theft.
+Online job fraud is a growing concern for job seekers. Fraudulent recruiters may use fake job listings to collect personal information, request advance payments, or misuse financial accounts.
 
-This project analyzes job posting information and predicts whether a posting is likely genuine or potentially fraudulent.
+This project analyzes job posting details and predicts whether a listing is likely genuine or potentially fraudulent. It combines machine learning predictions with supplementary contextual risk warnings.
 
-It also checks for suspicious patterns such as requests for personal bank transactions, cryptocurrency payments, and upfront fees.
+## Key Features
 
-## Features
+- **Fraud Classification:** Predicts whether a job posting is likely genuine or potentially fraudulent.
+- **NLP-Based Text Processing:** Processes job descriptions and related textual information.
+- **TF-IDF Vectorization:** Converts job posting text into numerical features.
+- **Logistic Regression:** Classifies job postings using a trained machine learning model.
+- **Probability Scores:** Displays genuine and fraudulent prediction probabilities.
+- **Contextual Risk Warnings:** Identifies six suspicious patterns through rule-based checks.
+- **Web Interface:** Provides an interactive application built using Flask.
+- **Exploratory Data Analysis:** Analyzes job posting patterns and fraudulent listings.
 
-- Job posting fraud classification.
-- Text preprocessing and cleaning.
-- TF-IDF text vectorization.
-- Logistic Regression classification.
-- Fraud probability and genuine probability.
-- Contextual risk warnings.
-- Flask-based web application.
-- Exploratory Data Analysis (EDA).
-- Model evaluation and comparison.
+## Application Screenshots
+
+The following screenshots show the application's interface and example outputs.
+
+### Screenshot 1
+![Application Screenshot 1](Images/Screenshot%202026-12-13%20190345.png)
+
+### Screenshot 2
+![Application Screenshot 2](Images/Screenshot%202026-12-13%20190355.png)
+
+### Screenshot 3
+![Application Screenshot 3](Images/Screenshot%202026-12-13%20190602.png)
+
+### Screenshot 4
+![Application Screenshot 4](Images/Screenshot%202026-12-13%20190616.png)
+
+### Screenshot 5
+![Application Screenshot 5](Images/Screenshot%202026-12-13%20190645.png)
 
 ## Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- NLTK
-- Flask
-- Joblib
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Machine learning and model evaluation |
+| NLTK | Natural Language Processing |
+| Flask | Web application development |
+| Joblib | Saving and loading trained models |
 
-## Machine Learning Model
+## Machine Learning Approach
 
 **Selected Algorithm:** Logistic Regression
 
-**Text Feature Extraction:** TF-IDF Vectorization
+**Feature Extraction:** TF-IDF Vectorization
 
 **Classification Threshold:** 0.60
 
-### Model Evaluation
+The model uses job title, company profile, description, requirements, and benefits as textual inputs.
 
-| Metric | Result |
+### Model Performance
+
+The following results were obtained during the project's evaluated test split.
+
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 98.29% |
 | Precision | 80.43% |
 | Recall | 85.55% |
 | F1 Score | 82.91% |
 
-These results are from the project's evaluated test split. They should not be interpreted as guaranteed real-world performance.
+These metrics describe performance on the evaluated dataset split and do not guarantee equivalent performance on new or real-world job postings.
 
 ## Contextual Warning System
 
-The application checks for six suspicious patterns:
+In addition to machine learning predictions, the application checks for six suspicious patterns:
 
 1. Personal Account Transaction
 2. Payment Before Employment
@@ -67,21 +90,25 @@ The application checks for six suspicious patterns:
 5. High Pay and Low Hours
 6. Company Check Purchase
 
-These warnings are separate from the ML prediction and are supplementary indicators, not proof of fraud.
+**Note:** Contextual warnings are separate from the machine learning prediction. They are supplementary risk indicators and should not be treated as proof of fraud.
 
 ## Dataset
 
-Dataset: Fake Job Postings Dataset (EMSCAD)
+**Dataset:** Fake Job Postings Dataset (EMSCAD)
 
-Source: [Kaggle - Real or Fake Fake Job Posting Prediction](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction)
+**Source:** [Kaggle – Real or Fake Fake Job Posting Prediction](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction)
 
-- Total records: 17,880
-- Genuine postings: 17,014
-- Fraudulent postings: 866
+| Dataset Information | Count |
+|---|---:|
+| Total Job Postings | 17,880 |
+| Genuine Postings | 17,014 |
+| Fraudulent Postings | 866 |
 
-Target column:
-- `0` = Genuine
-- `1` = Fraudulent
+**Target Variable:**
+- `0` – Genuine
+- `1` – Fraudulent
+
+The dataset contains historical job postings from 2012–2014.
 
 ## Project Structure
 
@@ -90,9 +117,14 @@ Fake Job Posting Detection/
 │
 ├── dataset/
 │   ├── fake_job_postings.csv
-│   ├── cleaned_fake_job_postings.csv
-│   ├── feature_engineered_jobs.csv
-│   └── contextual_features.csv
+│   └── cleaned_fake_job_postings.csv
+│
+├── Images/
+│   ├── Screenshot 2026-12-13 190345.png
+│   ├── Screenshot 2026-12-13 190355.png
+│   ├── Screenshot 2026-12-13 190602.png
+│   ├── Screenshot 2026-12-13 190616.png
+│   └── Screenshot 2026-12-13 190645.png
 │
 ├── models/
 │   ├── fake_job_model.pkl
@@ -101,8 +133,6 @@ Fake Job Posting Detection/
 │
 ├── templates/
 │   └── index.html
-│
-├── static/
 │
 ├── reports/
 │
@@ -126,18 +156,20 @@ Fake Job Posting Detection/
 └── .gitignore
 ```
 
+Some large generated datasets are excluded from GitHub through `.gitignore` but remain available in the local project.
+
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mrrai17/Fake-Job-Posting-Detection.git
 ```
 
-### 2. Open the project folder
+### 2. Navigate to the project directory
 
 ```bash
-cd "Fake Job Posting Detection"
+cd Fake-Job-Posting-Detection
 ```
 
 ### 3. Create a virtual environment
@@ -148,7 +180,7 @@ python -m venv venv
 
 ### 4. Activate the virtual environment
 
-Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -166,7 +198,9 @@ pip install -r requirements.txt
 python app.py
 ```
 
-### 7. Open in your browser
+### 7. Open the application
+
+Visit the following address in your browser:
 
 ```text
 http://127.0.0.1:5000/
@@ -175,19 +209,25 @@ http://127.0.0.1:5000/
 ## Limitations
 
 - The dataset contains historical job postings from 2012–2014.
-- Modern fraud techniques may differ from historical patterns.
-- Contextual rules can generate false warnings.
+- Modern fraud techniques may differ from patterns in the training data.
+- Contextual rules may generate false warnings.
 - A genuine prediction does not guarantee that a job is safe.
-- Independent validation using newer job postings is needed.
+- Further validation using newer job posting datasets is required.
 
 ## Future Improvements
 
-- Evaluate the model on newer job posting datasets.
+- Evaluate the model using more recent job posting datasets.
 - Improve contextual fraud detection.
-- Explore additional NLP techniques.
+- Explore advanced NLP techniques.
 - Improve model generalization.
 - Add more comprehensive testing.
 
 ## Disclaimer
 
 This project is developed for educational and research purposes. Its predictions are not a guarantee of job authenticity. Always independently verify employers and job offers before sharing personal or financial information.
+
+---
+
+**Developed by Udit Kumar Rai**
+
+[GitHub](https://github.com/mrrai17) | [LinkedIn](https://www.linkedin.com/in/mrrai1709)
