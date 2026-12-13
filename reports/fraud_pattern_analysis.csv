@@ -1,0 +1,11 @@
+Pattern,Total Detected,Fraudulent,Genuine,Fraud Rate (%)
+Short Working Hours,2,2,0,100.0
+Personal Bank Account,2,1,1,50.0
+No Experience Required,62,15,47,24.19
+Registration or Security Fee,10,2,8,20.0
+High Salary,775,80,695,10.32
+Government ID,1342,19,1323,1.42
+Bank Details Request,2,0,2,0.0
+Cryptocurrency,26,0,26,0.0
+WhatsApp or Telegram,57,0,57,0.0
+Company Check,0,0,0,0.0

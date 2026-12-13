@@ -1,0 +1,7 @@
+Feature,TP,FP,FN,TN,Precision,Recall,F1 Score
+Personal Account Transaction,1,7,865,17007,0.125,0.0012,0.0023
+Payment Before Employment,28,151,838,16863,0.1564,0.0323,0.0536
+Sensitive Financial Request,0,2,866,17012,0.0,0.0,0.0
+Crypto Transaction,0,1,866,17013,0.0,0.0,0.0
+Company Check Purchase,0,0,866,17014,0.0,0.0,0.0
+High Pay and Low Hours,9,32,857,16982,0.2195,0.0104,0.0198
